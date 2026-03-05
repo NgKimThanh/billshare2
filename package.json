@@ -1,0 +1,19 @@
+{
+  "name": "billshare",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide": "^0.344.0",
+    "qrcode": "^1.5.3",
+    "vanilla-sharing": "^6.1.2"
+  },
+  "devDependencies": {
+    "vite": "^5.1.4"
+  }
+}
