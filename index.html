@@ -1,142 +1,166 @@
 <!DOCTYPE html>
 <html lang="vi">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/billshare2/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BillShare - Chia tiền nhanh, toán cực chuẩn</title>
-    <meta name="description" content="BillShare là ứng dụng giúp bạn chia tiền hóa đơn nhóm nhanh chóng, chính xác và minh bạch.">
-    <script type="module" crossorigin src="/billshare2/assets/index-CSbBpvsh.js"></script>
-    <link rel="stylesheet" crossorigin href="/billshare2/assets/index-oqTnTi25.css">
-  </head>
-  <body>
-    <header>
-      <div class="nav-container">
-        <a href="/" class="logo">BillShare</a>
-        <nav>
-          <ul class="nav-links">
-            <li><a href="#" class="active">Trang chủ</a></li>
-            <li><a href="#">Lịch sử</a></li>
-            <li><a href="#">Hướng dẫn</a></li>
-          </ul>
-        </nav>
-        <div class="user-profile">
-          <div class="avatar" style="background: var(--primary);">N</div>
-        </div>
-      </div>
-    </header>
 
-    <main class="container" id="app">
-      <!-- Screen 1: Input -->
-      <section id="input-screen">
-        <div class="card">
-          <div class="input-group">
-            <label class="label">Tổng tiền hóa đơn (VND)</label>
-            <input type="number" id="total-amount" placeholder="Nhập số tiền..." min="0" step="1000">
-          </div>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/billshare2/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BillShare - Chia tiền nhanh, toán cực chuẩn</title>
+  <meta name="description"
+    content="BillShare là ứng dụng giúp bạn chia tiền hóa đơn nhóm nhanh chóng, chính xác và minh bạch.">
+  <script type="module" crossorigin src="/billshare2/assets/index-DdOX9jif.js"></script>
+  <link rel="stylesheet" crossorigin href="/billshare2/assets/index-BP-q2zga.css">
+</head>
 
-          <div class="input-group">
-            <label class="label">Làm tròn kết quả</label>
-            <div id="rounding-options" style="display: flex; gap: 0.5rem;">
-              <button class="btn btn-outline rounding-btn active" data-value="0">Không</button>
-              <button class="btn btn-outline rounding-btn" data-value="1000">1k</button>
-              <button class="btn btn-outline rounding-btn" data-value="5000">5k</button>
-              <button class="btn btn-outline rounding-btn" data-value="10000">10k</button>
-            </div>
-          </div>
-
-          <div class="input-group">
-            <label class="label">Thêm bạn bè</label>
-            <div style="display: flex; gap: 0.5rem;">
-              <input type="text" id="friend-name" placeholder="Tên bạn bè...">
-              <button class="btn btn-primary" id="add-friend-btn">
-                <i data-lucide="plus"></i>
-              </button>
-            </div>
-          </div>
-
-          <div id="friends-list" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem;">
-            <!-- Chips will be added here -->
-          </div>
-        </div>
-
-        <div id="live-breakdown" class="card" style="display: none;">
-          <h2 style="margin-bottom: 1rem;">Chia tiền tạm tính</h2>
-          <div id="breakdown-items"></div>
-          <button class="btn btn-primary" id="confirm-btn" style="width: 100%; margin-top: 1.5rem;">
-            Xác nhận & Xem kết quả
-          </button>
-        </div>
-      </section>
-
-      <!-- Screen 2: Results -->
-      <section id="result-screen" style="display: none;">
-        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
-          <div class="card" style="padding: 1rem; margin-bottom: 0; text-align: center;">
-            <p class="label">Tổng bill</p>
-            <h3 id="res-total">0đ</h3>
-          </div>
-          <div class="card" style="padding: 1rem; margin-bottom: 0; text-align: center;">
-            <p class="label">Số người</p>
-            <h3 id="res-people">0</h3>
-          </div>
-          <div class="card" style="padding: 1rem; margin-bottom: 0; text-align: center;">
-            <p class="label">Trung bình</p>
-            <h3 id="res-avg">0đ</h3>
-          </div>
-          <div class="card" style="padding: 1rem; margin-bottom: 0; text-align: center;">
-            <p class="label">Ngày</p>
-            <h3 id="res-date">--</h3>
-          </div>
-        </div>
-
-        <div class="card" style="display: flex; justify-content: space-between; gap: 0.5rem;">
-          <button class="btn btn-outline" style="flex: 1; border-color: #2196F3; color: #2196F3;" id="share-btn">
-            <i data-lucide="share-2"></i> Chia sẻ
-          </button>
-          <button class="btn btn-outline" style="flex: 1;" id="download-btn">
-            <i data-lucide="download"></i> Tải về
-          </button>
-          <button class="btn btn-primary" style="flex: 1; background: #212121;" id="pay-qr-btn">
-            <i data-lucide="qr-code"></i> Quét mã
-          </button>
-        </div>
-
-        <div class="card">
-          <h2>Chi tiết thanh toán</h2>
-          <div class="table-container">
-            <table>
-              <thead>
-                <tr>
-                  <th>Thành viên</th>
-                  <th>Số tiền</th>
-                  <th>Trạng thái</th>
-                </tr>
-              </thead>
-              <tbody id="result-table-body">
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <button class="btn btn-outline" id="back-btn" style="width: 100%;">
-          Quay lại chỉnh sửa
-        </button>
-      </section>
-    </main>
-
-    <!-- QR Modal -->
-    <div class="modal-overlay" id="qr-modal">
-      <div class="modal-content">
-        <h2>Thanh toán qua VietQR</h2>
-        <p class="label" id="qr-name">Tên: Loading...</p>
-        <div id="qrcode-container">
-          <!-- QR Image will be here -->
-        </div>
-        <p style="font-weight: 700; font-size: 1.25rem; color: var(--primary);" id="qr-amount">0đ</p>
-        <button class="btn btn-outline" id="close-modal" style="margin-top: 1rem; width: 100%;">Đóng</button>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="/" class="logo">BillShare</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#" class="active" id="nav-home">Trang chủ</a></li>
+          <li><a href="#" id="nav-history">Lịch sử</a></li>
+          <li><a href="#">Hướng dẫn</a></li>
+        </ul>
+      </nav>
+      <div class="user-profile">
+        <div class="avatar" style="background: var(--primary);">N</div>
       </div>
     </div>
+  </header>
 
-  </body>
+  <main class="container" id="app">
+    <!-- Screen 1: Input -->
+    <section id="input-screen">
+      <div class="card">
+        <div class="input-group">
+          <label class="label">Tổng tiền hóa đơn (VND)</label>
+          <input type="number" id="total-amount" placeholder="Nhập số tiền..." min="0" step="1000">
+        </div>
+
+        <div class="input-group">
+          <label class="label">Làm tròn kết quả</label>
+          <div id="rounding-options" style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-outline rounding-btn active" data-value="0">Không</button>
+            <button class="btn btn-outline rounding-btn" data-value="1000">1k</button>
+            <button class="btn btn-outline rounding-btn" data-value="5000">5k</button>
+            <button class="btn btn-outline rounding-btn" data-value="10000">10k</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="label">Thêm bạn bè</label>
+          <div style="display: flex; gap: 0.5rem;">
+            <input type="text" id="friend-name" placeholder="Tên bạn bè...">
+            <button class="btn btn-primary" id="add-friend-btn">
+              <i data-lucide="plus"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="friends-list" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem;">
+          <!-- Chips will be added here -->
+        </div>
+      </div>
+
+      <div id="live-breakdown" class="card" style="display: none;">
+        <h2 style="margin-bottom: 1rem;">Chia tiền tạm tính</h2>
+        <div id="breakdown-items"></div>
+        <button class="btn btn-primary" id="confirm-btn" style="width: 100%; margin-top: 1.5rem;">
+          Xác nhận & Xem kết quả
+        </button>
+      </div>
+    </section>
+
+    <!-- Screen 2: Results -->
+    <section id="result-screen" style="display: none;">
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+        <div class="card" style="padding: 1rem; margin-bottom: 0; text-align: center;">
+          <p class="label">Tổng bill</p>
+          <h3 id="res-total">0đ</h3>
+        </div>
+        <div class="card" style="padding: 1rem; margin-bottom: 0; text-align: center;">
+          <p class="label">Số người</p>
+          <h3 id="res-people">0</h3>
+        </div>
+        <div class="card" style="padding: 1rem; margin-bottom: 0; text-align: center;">
+          <p class="label">Trung bình</p>
+          <h3 id="res-avg">0đ</h3>
+        </div>
+        <div class="card" style="padding: 1rem; margin-bottom: 0; text-align: center;">
+          <p class="label">Ngày</p>
+          <h3 id="res-date">--</h3>
+        </div>
+      </div>
+
+      <div class="card" style="display: flex; justify-content: space-between; gap: 0.5rem;">
+        <button class="btn btn-outline" style="flex: 1; border-color: #2196F3; color: #2196F3;" id="share-btn">
+          <i data-lucide="share-2"></i> Chia sẻ
+        </button>
+        <button class="btn btn-outline" style="flex: 1;" id="download-btn">
+          <i data-lucide="download"></i> Tải về
+        </button>
+        <button class="btn btn-primary" style="flex: 1; background: #212121;" id="pay-qr-btn">
+          <i data-lucide="qr-code"></i> Quét mã
+        </button>
+      </div>
+
+      <div class="card">
+        <h2>Chi tiết thanh toán</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Thành viên</th>
+                <th>Số tiền</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="result-table-body">
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <button class="btn btn-outline" id="back-btn" style="width: 100%;">
+        Quay lại chỉnh sửa
+      </button>
+    </section>
+
+    <!-- Screen 3: History -->
+    <section id="history-screen" style="display: none;">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+          <h2>Lịch sử chia tiền</h2>
+          <button class="btn btn-outline" id="clear-history-btn"
+            style="padding: 0.5rem; color: #f44336; border-color: #f44336;">
+            Xóa tất cả
+          </button>
+        </div>
+        <div id="history-list">
+          <!-- History items will be added here -->
+        </div>
+        <div id="history-empty" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+          <i data-lucide="history" style="width: 48px; height: 48px; opacity: 0.2; margin-bottom: 1rem;"></i>
+          <p>Chưa có lịch sử nào.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- QR Modal -->
+  <div class="modal-overlay" id="qr-modal">
+    <div class="modal-content">
+      <h2>Thanh toán qua VietQR</h2>
+      <p class="label" id="qr-name">Tên: Loading...</p>
+      <div id="qrcode-container">
+        <!-- QR Image will be here -->
+      </div>
+      <p style="font-weight: 700; font-size: 1.25rem; color: var(--primary);" id="qr-amount">0đ</p>
+      <button class="btn btn-outline" id="close-modal" style="margin-top: 1rem; width: 100%;">Đóng</button>
+    </div>
+  </div>
+
+</body>
+
 </html>
